@@ -8,6 +8,8 @@ jobs:
 
   x64_build:
     runs-on: windows-latest
+    permissions:
+      contents: write
 
     steps:
     - uses: actions/checkout@v3
@@ -26,6 +28,18 @@ jobs:
       with:
         name: x64_build_log_${{ github.run_attempt }}
         path: build.log
+
+    - name: Publish log
+      if: always()
+      shell: bash
+      run: |
+        tail -120 build.log > build_tail.log || true
+        git config user.name github-actions
+        git config user.email github-actions@users.noreply.github.com
+        git checkout -B ci-log
+        git add -f build_tail.log
+        git commit -m "ci log" || true
+        git push -f origin ci-log
       
     - name: Get current time
       uses: josStorer/get-current-time@v2.0.2
