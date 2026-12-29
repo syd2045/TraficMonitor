@@ -16,7 +16,16 @@ jobs:
       uses: microsoft/setup-msbuild@v2
       
     - name: Run msbuild
-      run: msbuild TrafficMonitor_Lite.sln -p:configuration="Release (lite)" -p:platform=x64 -p:platformToolset=v143
+      run: |
+        msbuild TrafficMonitor_Lite.sln -p:configuration="Release (lite)" -p:platform=x64 -p:platformToolset=v143 2>&1 | Tee-Object -FilePath build.log
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+    - name: Upload build log
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: x64_build_log_${{ github.run_attempt }}
+        path: build.log
       
     - name: Get current time
       uses: josStorer/get-current-time@v2.0.2
@@ -49,7 +58,16 @@ jobs:
       uses: microsoft/setup-msbuild@v2
       
     - name: Run msbuild
-      run: msbuild TrafficMonitor_Lite.sln -p:configuration="Release (lite)" -p:platform=x86 -p:platformToolset=v143
+      run: |
+        msbuild TrafficMonitor_Lite.sln -p:configuration="Release (lite)" -p:platform=x86 -p:platformToolset=v143 2>&1 | Tee-Object -FilePath build.log
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+    - name: Upload build log
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: x86_build_log_${{ github.run_attempt }}
+        path: build.log
       
     - name: Get current time
       uses: josStorer/get-current-time@v2.0.2
@@ -82,7 +100,16 @@ jobs:
       uses: microsoft/setup-msbuild@v2
       
     - name: Run msbuild
-      run: msbuild TrafficMonitor_Lite.sln -p:configuration="Release (lite)" -p:platform=ARM64EC -p:platformToolset=v143
+      run: |
+        msbuild TrafficMonitor_Lite.sln -p:configuration="Release (lite)" -p:platform=ARM64EC -p:platformToolset=v143 2>&1 | Tee-Object -FilePath build.log
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+    - name: Upload build log
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: arm64ec_build_log_${{ github.run_attempt }}
+        path: build.log
       
     - name: Get current time
       uses: josStorer/get-current-time@v2.0.2
