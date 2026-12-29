@@ -861,12 +861,6 @@
     </None>
     <None Include="..\LICENSE" />
     <None Include="..\LICENSE_CN" />
-    <None Include="language\Simplified_Chinese.ini">
-      <Filter>资源文件\language</Filter>
-    </None>
-    <None Include="language\Traditional_Chinese.ini">
-      <Filter>资源文件\language</Filter>
-    </None>
     <None Include="language\English.ini">
       <Filter>资源文件\language</Filter>
     </None>
